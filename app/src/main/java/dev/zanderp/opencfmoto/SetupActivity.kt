@@ -155,6 +155,9 @@ class SetupActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btn_restore_projection).setOnClickListener { confirmRestoreProjection() }
         findViewById<MaterialButton>(R.id.lockmoving_off).setOnClickListener { setLockWhileMoving(false) }
         findViewById<MaterialButton>(R.id.btn_bt_trigger).setOnClickListener { pickBtTrigger() }
+        findViewById<MaterialButton>(R.id.btn_conn_diag).setOnClickListener {
+            startActivity(android.content.Intent(this, dev.zanderp.opencfmoto.connect.ConnectionDiagnosticsActivity::class.java))
+        }
         findViewById<MaterialButton>(R.id.theme_auto).setOnClickListener { setMapTheme(MapTheme.AUTO) }
         findViewById<MaterialButton>(R.id.theme_day).setOnClickListener { setMapTheme(MapTheme.DAY) }
         findViewById<MaterialButton>(R.id.theme_night).setOnClickListener { setMapTheme(MapTheme.NIGHT) }

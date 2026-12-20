@@ -115,6 +115,9 @@ dependencies {
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.view)
     implementation(libs.jmdns)
+    // Optional Shizuku fallback (shell-privileged helper commands for Android Auto).
+    implementation("dev.rikka.shizuku:api:13.1.5")
+    implementation("dev.rikka.shizuku:provider:13.1.5")
     implementation(libs.protobuf.java)
     implementation(libs.conscrypt.android)
     implementation(libs.osmdroid)

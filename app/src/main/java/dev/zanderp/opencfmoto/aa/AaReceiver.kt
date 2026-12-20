@@ -122,8 +122,12 @@ class AaReceiver(
         // Self-mode (launching Google Android Auto) is triggered by MainActivity from the
         // foreground, via AaSelfMode.trigger(), to satisfy background-activity-launch rules.
         // Those pokes never land on AA 17.4+, so we also dial OUT to gearhead's head unit server.
-        dialThread = thread(name = "aa-dial-hu", isDaemon = true) {
-            try { dialHeadunitServerLoop() } catch (_: InterruptedException) {}
+        if (dev.zanderp.opencfmoto.connect.AaConnectionMethod.get(context).dialsHeadunitServer) {
+            dialThread = thread(name = "aa-dial-hu", isDaemon = true) {
+                try { dialHeadunitServerLoop() } catch (_: InterruptedException) {}
+            }
+        } else {
+            log("[AA] :5277 dial-out disabled by connection method")
         }
     }
 

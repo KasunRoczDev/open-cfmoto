@@ -1767,6 +1767,14 @@
                     android:layout_height="wrap_content"
                     android:text="@string/setup_bt_trigger_none" />
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_conn_diag"
+                    style="@style/Widget.OpenCfMoto.Segment"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Connection method &amp; diagnostics" />
+
                 <!-- Auto-recovery -->
                 <TextView
                     android:layout_width="match_parent"

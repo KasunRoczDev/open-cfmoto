@@ -35,7 +35,32 @@ object AaSelfMode {
     /** Bumps when a new trigger starts so stale escalate callbacks exit. */
     private val triggerGeneration = AtomicInteger(0)
 
+    /**
+     * Entry point. Honours the rider's connection method: the 5277-only method skips the pokes, and the
+     * Shizuku methods prepare Android Auto (enable disabled components) off the main thread first.
+     */
     fun trigger(context: Context, port: Int = AaReceiver.PORT, log: (String) -> Unit) {
+        val method = dev.zanderp.opencfmoto.connect.AaConnectionMethod.get(context)
+        log("[AA] connection method: ${method.label}")
+        if (!method.pokesGearhead) {
+            log("[AA] wireless handshake skipped — waiting for Android Auto's :5277 head unit server")
+            return
+        }
+        val app = context.applicationContext
+        if (method.usesShizuku && dev.zanderp.opencfmoto.connect.ShizukuAssist.isReady(app)) {
+            Thread({
+                dev.zanderp.opencfmoto.connect.ShizukuAssist.prepareGearhead(app, log)
+                mainHandler.post { triggerPokes(context, port, log) }
+            }, "aa-shizuku-prep").apply { isDaemon = true }.start()
+        } else {
+            if (method == dev.zanderp.opencfmoto.connect.AaConnectionMethod.SHIZUKU) {
+                log("[AA] Shizuku method selected but Shizuku is not ready — using plain handshake")
+            }
+            triggerPokes(context, port, log)
+        }
+    }
+
+    private fun triggerPokes(context: Context, port: Int, log: (String) -> Unit) {
         // Additive safety: never poke gearhead again if AAP is already up.
         if (sessionLive()) {
             log("[AA] self-mode skip — session already live/decoding")
